@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <h2 class="sidebar-logo">📊 Dashboard</h2>
+  </div>
+
+  <nav class="sidebar-nav">
+    <a href="#" class="nav-item active">📊 Dashboard</a>
+    <a href="#" class="nav-item"> Programs</a>
+  </nav>
+</aside>
+
+<div class="main-wrapper">
+  <header class="topbar">
+    <button class="hamburger" id="hamburger" onclick="toggleSidebar()">☰</button>
+    <h1>Admin Dashboard</h1>
+  </header>
+
+  <div class="container">
+
+    <div class="stats">
+      <div class="card">
+        <p>Total Trainees</p>
+        <h2 id="totalTrainees">0</h2>
+        <span>Active Members</span>
+      </div>
+
+      <div class="card">
+        <p>Group Leaders</p>
+        <h2 id="totalLeaders">0</h2>
+        <span>Currently Active</span>
+      </div>
+
+      <div class="card">
+        <p>Training Completed</p>
+        <h2 id="completed">0%</h2>
+        <span>Overall Completed</span>
+      </div>
+
+      <div class="card">
+        <p>Training Programs</p>
+        <h2 id="programs">5</h2>
+        <span>Available Programs</span>
+      </div>
+    </div>
+
+    
+   <section class="charts">
+    <div class="chart-card">
+      <h4>Training Completion</h4>
+      <canvas id="trainingChart"></canvas>
+      <small>All Trainees Training Status</small>
+    </div>
+
+    <div class="chart-card">
+      <h4>Leader Status</h4>
+      <canvas id="leaderChart"></canvas>
+      <small>Group Leaders in the System</small>
+    </div>
+
+    <div class="chart-card">
+      <h4>Demographic Profile</h4>
+      <canvas id="genderChart"></canvas>
+      <small>Gender Overview</small>
+    </div>
+  </section>
+    <div class="trainees">
+      <h3>Recent Trainees</h3>
+
+      <div class="controls">
+        <input type="text" id="search" placeholder="Search trainee">
+        <select id="filter">
+          <option value="all">All Status</option>
+          <option value="Leader">Leader</option>
+          <option value="Member">Member</option>
+        </select>
+        <button id="add">+ Add Trainee</button>
+      </div>
+
+      <div id="list"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- bLeh -->
+<div id="addModal" class="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>Add New Trainee</h2>
+      <button class="modal-close" onclick="closeAddModal()">&times;</button>
+    </div>
+
+    <form id="addForm" onsubmit="submitAddTrainee(event)">
+      <div class="form-group">
+        <label>Name</label>
+        <input type="text" id="traineeName" required placeholder="Enter full name">
+      </div>
+
+      <div class="form-group">
+        <label>ID</label>
+        <input type="text" id="traineeID" required placeholder="e.g. #2025-008">
+      </div>
+
+      <div class="form-group">
+        <label>Role</label>
+        <select id="traineeRole" required>
+          <option value="">Select role</option>
+          <option value="Leader">Leader</option>
+          <option value="Member">Member</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Gender</label>
+        <select id="traineeGender" required>
+          <option value="">Select gender</option>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Under / Supervisor</label>
+        <input type="text" id="traineeUnder" placeholder="Enter supervisor name">
+      </div>
+
+      <div class="form-group">
+        <label>Phone</label>
+        <input type="tel" id="traineePhone" placeholder="e.g. 0917-123-4657">
+      </div>
+
+      <div class="modal-actions">
+        <button type="submit" class="btn-primary">Add Trainee</button>
+        <button type="button" class="btn-secondary" onclick="closeAddModal()">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="editModal" class="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>Edit Trainee</h2>
+      <button class="modal-close" onclick="closeEditModal()">&times;</button>
+    </div>
+
+    <form id="editForm">
+      <div class="form-group">
+        <label>Name</label>
+        <input type="text" id="editName" required placeholder="Enter full name">
+      </div>
+
+      <div class="form-group">
+        <label>Role</label>
+        <select id="editRole" required>
+          <option value="Leader">Leader</option>
+          <option value="Member">Member</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Gender</label>
+        <select id="editGender" required>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+        </select>
+      </div>
+
+      <div class="modal-actions">
+        <button type="submit" class="btn-primary">Save</button>
+        <button type="button" class="btn-secondary" onclick="closeEditModal()">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="dash.js"></script>
+
+</body>
+</html>
